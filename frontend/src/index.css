@@ -1,0 +1,86 @@
+/* ── Design Tokens ─────────────────────────── */
+:root {
+  --ink:        #1a1a2e;
+  --ink-soft:   #4a4a6a;
+  --paper:      #f8f7f4;
+  --cream:      #ffffff;
+  --gold:       #c9a84c;
+  --gold-light: #f0d98a;
+  --teal:       #1a6b72;
+  --teal-light: #e0f2f4;
+  --red:        #c0392b;
+  --red-light:  #fdecea;
+  --green:      #1a7c5c;
+  --green-light:#e0f7ef;
+  --shadow-sm:  0 2px 8px rgba(26,26,46,.08);
+  --shadow-md:  0 8px 32px rgba(26,26,46,.12);
+  --shadow-lg:  0 20px 60px rgba(26,26,46,.18);
+  --radius:     12px;
+  --radius-lg:  20px;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'Inter', system-ui, sans-serif;
+  --transition:   all .25s cubic-bezier(.4,0,.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Keyframes ─────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(20px) scale(.95); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: .5; }
+}
+
+/* ── Skeleton loader ───────────────────────── */
+.skeleton {
+  background: linear-gradient(90deg, #e8e5de 25%, #f0ede6 50%, #e8e5de 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: 8px;
+}
+
+/* ── Spinner ───────────────────────────────── */
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid var(--teal-light);
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin: 60px auto;
+}
+
+/* ── Scrollbar ─────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
